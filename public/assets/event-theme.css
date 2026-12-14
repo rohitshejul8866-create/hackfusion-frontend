@@ -205,21 +205,14 @@
 }
 
 .event-hero-sticker--chicken {
-  top: max(4.75rem, 10%);
-  left: max(4%, calc((100% - 63rem) / 2));
-  width: clamp(3.5rem, 9vw, 7.25rem);
+  top: 33%;
+  left: 15.5%;
+  width: clamp(2.75rem, 6vw, 4.5rem);
   rotate: -10deg;
 }
 
 .event-hero-sticker--chicken img {
   transform: scaleX(-1);
-}
-
-.event-hero-sticker--creeper {
-  top: max(4.75rem, 10%);
-  right: max(4%, calc((100% - 63rem) / 2));
-  width: clamp(2.5rem, 5.5vw, 4.5rem);
-  rotate: 8deg;
 }
 
 .event-hero-sticker--frog {
@@ -241,10 +234,6 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .event-hero-sticker--creeper {
-    animation: event-creeper-sway 4.8s ease-in-out infinite;
-  }
-
   .event-hero-sticker--frog {
     animation: event-frog-hop 4.8s ease-in-out infinite;
   }
@@ -252,11 +241,6 @@
   .event-hero-sticker--bee {
     animation: event-bee-float 3.8s ease-in-out infinite;
   }
-}
-
-@keyframes event-creeper-sway {
-  0%, 100% { transform: rotate(0); }
-  50% { transform: translateY(-5%) rotate(-6deg); }
 }
 
 @keyframes event-frog-hop {
@@ -271,15 +255,9 @@
 
 @media (max-width: 767px) {
   .event-hero-sticker--chicken {
-    top: max(4.5rem, 9%);
-    left: 4%;
-    width: clamp(2.25rem, 12vw, 3.5rem);
-  }
-
-  .event-hero-sticker--creeper {
-    top: max(4.5rem, 9%);
-    right: 4%;
-    width: clamp(1.5rem, 7vw, 2.5rem);
+    top: max(4.25rem, 10%);
+    left: 46%;
+    width: clamp(2rem, 9vw, 3rem);
   }
 
   .event-hero-sticker--frog {
@@ -292,5 +270,124 @@
     top: 22%;
     right: 3%;
     width: clamp(2rem, 10.5vw, 3.75rem);
+  }
+}
+
+.event-hero-creepers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.event-hero-creeper {
+  --burst-distance: clamp(0.55px, 0.105vw, 1.45px);
+  position: absolute;
+  top: max(4.75rem, 10%);
+  width: clamp(4rem, 10vw, 7rem);
+  aspect-ratio: 150 / 314;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.event-hero-creeper--left {
+  left: max(2%, calc((100% - 69rem) / 2));
+}
+
+.event-hero-creeper--right {
+  right: max(2%, calc((100% - 69rem) / 2));
+}
+
+.event-hero-creeper:focus-visible {
+  outline: 2px solid #efffc3;
+  outline-offset: 4px;
+}
+
+.event-hero-creeper-art,
+.event-hero-creeper-art img {
+  display: block;
+  width: 100%;
+}
+
+.event-hero-creeper-art img {
+  height: auto;
+  image-rendering: pixelated;
+  filter: drop-shadow(3px 5px 0 rgb(22 16 9 / 45%));
+}
+
+.event-hero-creeper--left img {
+  scale: -1 1;
+}
+
+.event-hero-creeper-pixels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.event-hero-creeper-pixel {
+  position: absolute;
+  top: 53%;
+  left: 50%;
+  width: clamp(0.25rem, 0.9vw, 0.72rem);
+  aspect-ratio: 1;
+  background: #d0fa88;
+  box-shadow: 1px 1px #597b39;
+  animation: event-creeper-pixel-burst 530ms 330ms ease-out both;
+}
+
+.event-hero-creeper-pixel:nth-child(3n) {
+  background: #a5e8ff;
+}
+
+.event-hero-creeper-pixel:nth-child(3n + 1) {
+  background: #ffe59a;
+}
+
+.event-hero-creeper[data-bursting="true"] .event-hero-creeper-art {
+  animation: event-creeper-burst 950ms ease-out both;
+}
+
+@keyframes event-creeper-burst {
+  0%, 100% { opacity: 1; transform: scale(1); filter: none; }
+  34% { opacity: 1; transform: scale(1.08); filter: brightness(1.45); }
+  42%, 74% { opacity: 0; transform: scale(0.65); filter: none; }
+}
+
+@keyframes event-creeper-pixel-burst {
+  from { opacity: 1; scale: 0.35; transform: translate(-50%, -50%); }
+  to {
+    opacity: 0;
+    scale: 1;
+    transform: translate(calc(var(--pixel-x) * var(--burst-distance)), calc(var(--pixel-y) * var(--burst-distance))) rotate(var(--pixel-turn));
+  }
+}
+
+@media (max-width: 767px) {
+  .event-hero-creeper {
+    top: max(4.5rem, 9%);
+    width: clamp(2.4rem, 10.5vw, 3.75rem);
+  }
+
+  .event-hero-creeper--left { left: 3%; }
+  .event-hero-creeper--right { right: 3%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .event-hero-creeper-pixels {
+    display: none;
+  }
+
+  .event-hero-creeper[data-bursting="true"] .event-hero-creeper-art {
+    animation: event-creeper-highlight 400ms ease-out;
+  }
+
+  @keyframes event-creeper-highlight {
+    50% { filter: drop-shadow(0 0 0.5rem #dcff9d); }
   }
 }
