@@ -10,8 +10,8 @@ python3 serve.py
 
 Open http://127.0.0.1:4173/. Use `python3 serve.py --port 4174` if you need another port.
 
-The copy includes Home, Contact, FAQ, Sponsors, Problem Statement, Registration, Login, Forgot Password, and Reset Password. Registration displays the captured “Registration Closed” state. The dashboard route redirects to Login for signed-out visitors.
+The copy includes Home, Contact, FAQ, Sponsors, Problem Statement, Registration, Login, Forgot Password, and Reset Password. Registration is open in this preview. The team form validates and reviews entries in the browser without saving, transmitting, or processing payments. The dashboard route redirects to Login for signed-out visitors.
 
 This is a frontend preview. The HTML adds a Content Security Policy that blocks requests and form submissions to production services. Login and password recovery render the original screens, with live sign-in and email delivery disabled. Web fonts load from Google when available.
 
-The deployed bundles were inventoried with REA 7.0.0 (evidence `ev_114a0336d93d2d3138cfa49c0c91bd3301be28f44f98587503ccd7986025fc63`). The delivered JavaScript, CSS, and same-origin assets match the captured files byte for byte.
+The deployed bundles were inventoried with REA 7.0.0 (evidence `ev_114a0336d93d2d3138cfa49c0c91bd3301be28f44f98587503ccd7986025fc63`). The registration route and homepage call to action were updated after the capture.

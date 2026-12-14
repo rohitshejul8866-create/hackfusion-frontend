@@ -1,0 +1,58 @@
+.hf-registration {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1.25rem, 4vw, 2.25rem);
+}
+
+.hf-registration :is(h2, h3) {
+  font: 0.75rem/1.7 "Press Start 2P", monospace;
+}
+
+.hf-registration p,
+.hf-registration dt {
+  color: #d6d3c9;
+}
+
+.hf-registration form,
+.hf-registration label,
+.hf-registration dl {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.hf-registration form {
+  gap: 1rem;
+}
+
+.hf-registration input {
+  width: 100%;
+  min-width: 0;
+  border: 2px solid #777;
+  background: #141418;
+  padding: 0.625rem 0.75rem;
+  color: #fff;
+}
+
+.hf-registration button {
+  justify-self: start;
+  border: 3px solid #000;
+  background: #4fa22a;
+  padding: 0.75rem 1rem;
+  color: #111;
+  font: 0.625rem/1.7 "Press Start 2P", monospace;
+}
+
+.hf-registration :is(input, button):focus-visible {
+  outline: 2px solid #f2c14e;
+  outline-offset: 2px;
+}
+
+.hf-registration-review {
+  border: 2px solid #7fc944;
+  padding: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.hf-registration-review dl {
+  margin-top: 0.75rem;
+}
