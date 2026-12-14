@@ -56,3 +56,36 @@
 .hf-registration-review dl {
   margin-top: 0.75rem;
 }
+
+.hf-registration h1 {
+  font: 1rem/1.75 "Press Start 2P", monospace;
+}
+
+.hf-registration a {
+  width: fit-content;
+  color: #a9e0ff;
+  text-decoration: underline;
+}
+
+.hf-registration button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.hf-registration [role="alert"] {
+  color: #ffb9ae;
+}
+
+.hf-firebase-account {
+  min-height: 70vh;
+  max-width: 48rem;
+  margin-inline: auto;
+  padding: 8rem 1rem 4rem;
+  color: #f5f2e8;
+}
+
+.hf-firebase-account > section {
+  border: 4px solid #111;
+  background: #1c1c20;
+  box-shadow: inset 0 0 0 3px #606650;
+}

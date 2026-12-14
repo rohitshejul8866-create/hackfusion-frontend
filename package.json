@@ -1,0 +1,9 @@
+{
+  "name": "hacfusion-frontend",
+  "private": true,
+  "scripts": {
+    "build:firebase": "esbuild tools/firebase-sdk-entry.js --bundle --minify --format=esm --legal-comments=eof --outfile=public/assets/firebase-sdk.js"
+  },
+  "dependencies": { "firebase": "12.19.0" },
+  "devDependencies": { "esbuild": "0.27.7" }
+}

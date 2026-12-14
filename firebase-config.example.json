@@ -1,0 +1,6 @@
+{
+  "apiKey": "PASTE_WEB_API_KEY",
+  "authDomain": "YOUR_PROJECT.firebaseapp.com",
+  "projectId": "YOUR_PROJECT",
+  "appId": "PASTE_WEB_APP_ID"
+}

@@ -1,0 +1,29 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function ownsTeam(leaderUid) {
+      return request.auth != null && request.auth.uid == leaderUid;
+    }
+
+    function nameField(value) {
+      return value is string && value.size() > 0 && value.size() <= 100;
+    }
+
+    function validTeam(data) {
+      return data.keys().hasOnly([
+        'teamName', 'leaderName', 'leaderEmail', 'memberTwo', 'memberThree', 'memberFour'
+      ])
+      && nameField(data.teamName)
+      && nameField(data.leaderName)
+      && data.leaderEmail == request.auth.token.email
+      && nameField(data.memberTwo)
+      && nameField(data.memberThree)
+      && data.memberFour is string && data.memberFour.size() <= 100;
+    }
+
+    match /teams/{leaderUid} {
+      allow get: if ownsTeam(leaderUid);
+      allow create: if ownsTeam(leaderUid) && validTeam(request.resource.data);
+    }
+  }
+}

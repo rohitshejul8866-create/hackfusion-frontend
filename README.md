@@ -10,9 +10,32 @@ python3 serve.py
 
 Open http://127.0.0.1:4173/. Use `python3 serve.py --port 4174` if you need another port.
 
-The copy includes Home, Contact, FAQ, Problem Statement, Registration, Login, Forgot Password, and Reset Password. Registration is open in this preview. The team form validates and reviews entries in the browser without saving, transmitting, or processing payments. The dashboard route redirects to Login for signed-out visitors.
+The frontend includes team registration, Leader Login, a team dashboard, and password recovery. Firebase Authentication handles passwords and sessions. Firestore stores team details under the authenticated leader’s UID and the rules restrict each team record to that leader. Payments and project uploads are outside this frontend flow.
 
-This is a frontend preview. The HTML adds a Content Security Policy that blocks requests and form submissions to production services. Login and password recovery render the original screens, with live sign-in and email delivery disabled. Web fonts load from Google when available.
+## Connect a Firebase project
+
+1. Open a project you control in the Firebase Console. Add a Web app, enable **Email/Password** in Authentication, and create a Cloud Firestore database.
+2. Copy `firebase-config.example.json` to `public/firebase-config.json` and fill in the Web app’s public Firebase config. On your web host, serve this file at `/firebase-config.json` as JSON. The config file is ignored in Git so it can be set independently in each environment.
+3. Apply `firestore.rules` to the database before opening enrollment. For a new database, this repo’s rules can be deployed with `firebase deploy --only firestore:rules --project YOUR_PROJECT_ID`. In a database that serves other apps, integrate the `/teams/{leaderUid}` rule into the existing ruleset before deploying.
+4. Add the deployed site hostname to **Authentication > Settings > Authorized domains**. Add `localhost` when using the local preview with your real Firebase project. Firebase’s hosted reset handler works by default. For an in-site handler, configure the Firebase password-reset action URL to use your site’s `/reset-password` route.
+
+The Firebase SDK is bundled in the repo. To rebuild it, run `npm ci` and then `npm run build:firebase`.
+
+## Test with local Firebase emulators
+
+Run `firebase emulators:start --only auth,firestore --project demo-hacfusion` using the Firebase CLI. Set `public/firebase-config.json` to these local test settings and open the preview on `localhost` or `127.0.0.1`.
+
+```json
+{
+  "apiKey": "demo-hacfusion-key",
+  "authDomain": "demo-hacfusion.firebaseapp.com",
+  "projectId": "demo-hacfusion",
+  "appId": "1:123456789:web:demo",
+  "useEmulators": true
+}
+```
+
+Use test email addresses and passwords with the emulators. The Auth emulator prints password reset links in its own output.
 
 The deployed bundles were inventoried with REA 7.0.0 (evidence `ev_114a0336d93d2d3138cfa49c0c91bd3301be28f44f98587503ccd7986025fc63`). The event branding, schedule, prize breakdown, registration flow, and contact information were updated after the capture.
 
