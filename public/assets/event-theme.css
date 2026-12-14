@@ -1,57 +1,185 @@
+@font-face {
+  font-family: "HacFusion Voxel";
+  src: url("./hacfusion-voxel.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 .event-wordmark {
   display: grid;
   justify-items: center;
-  color: #ffe290;
-  font: clamp(1.25rem, 6vw, 4.25rem)/1.45 "Press Start 2P", monospace;
+  gap: 0.08em;
+  max-width: 100%;
+  font: clamp(2.45rem, 8.4vw, 6.35rem)/0.95 "HacFusion Voxel", "Press Start 2P", monospace;
   text-align: center;
-  text-shadow: 2px 2px #85521b, 4px 4px #4d2a16, 6px 6px #151014;
   text-transform: uppercase;
 }
 
 .event-wordmark--hero {
-  align-content: center;
-  min-height: clamp(5rem, 15vh, 9rem);
+  font-size: clamp(1.55rem, 11vw, 6.35rem);
 }
 
 .event-wordmark--login {
   margin-bottom: 1.5rem;
-  font-size: clamp(1.25rem, 3.3vw, 2.7rem);
+  font-size: clamp(1.5rem, 4.8vw, 3.6rem);
 }
 
 .event-wordmark span {
+  color: #ede8d6;
+  background: repeating-linear-gradient(0deg, transparent 0 0.16em, #352f3333 0.16em 0.18em),
+    linear-gradient(#f7f4df 20%, #bdbba9 54%, #857f73 64%, #c2bda8 100%);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 0.012em #191a1c;
+  filter: drop-shadow(0.027em 0.033em #3c3734)
+    drop-shadow(0.016em 0.042em #4b4540)
+    drop-shadow(0.019em 0.044em #211e1a);
+}
+
+.event-wordmark span + span {
+  font-size: 0.72em;
   color: #a8e063;
+  background-image: repeating-linear-gradient(0deg, transparent 0 0.16em, #24551855 0.16em 0.18em),
+    linear-gradient(#d8f8a0 18%, #a9df68 45%, #528e32 65%, #a3cf60 100%);
+}
+
+.event-countdown {
+  display: grid;
+  justify-items: center;
+  gap: 0.55rem;
+}
+
+.event-countdown-label {
+  padding: 0.375rem 0.65rem;
+  border: 1px solid #e8c882;
+  background: #252016;
+  color: #fff0cc;
+  font: clamp(0.57rem, 1.05vw, 0.7rem)/1.6 "Press Start 2P", monospace;
+  text-align: center;
+  text-transform: uppercase;
 }
 
 .event-prize-amount {
+  --prize-ink: #fff0b0;
+  --prize-glow: #c38431;
   display: grid;
   place-items: center;
   width: 100%;
   height: 100%;
   padding-inline: 0.125rem;
-  color: #ffe290;
-  font: clamp(0.6rem, 1.55cqw, 1.4rem)/1.5 "Press Start 2P", monospace;
+  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--prize-glow) 23%, #101018), #101018 75%);
+  color: var(--prize-ink);
+  font: clamp(0.8rem, 2.1cqw, 2.15rem)/1 "HacFusion Voxel", monospace;
   text-align: center;
-  text-shadow: 2px 2px #432e14;
+  text-shadow: 0.065em 0.09em #100d16, 0 0 0.6em var(--prize-glow);
   white-space: nowrap;
 }
 
+.event-prize-amount[data-rank="1"] {
+  font-size: clamp(0.9rem, 2.65cqw, 2.6rem);
+}
+
+.event-prize-amount[data-rank="2"] {
+  --prize-ink: #f1e2ff;
+  --prize-glow: #9870cc;
+}
+
+.event-prize-amount[data-rank="3"] {
+  --prize-ink: #d8ffc3;
+  --prize-glow: #579e40;
+}
+
 @media (max-width: 767px) {
-  .event-prize-amount {
-    font-size: clamp(0.7rem, 4.5vw, 1.2rem);
+  .event-prize-amount,
+  .event-prize-amount[data-rank="1"] {
+    font-size: clamp(1rem, 5.8vw, 1.9rem);
   }
 }
 
 .event-footer-links {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-  gap: 1.25rem 2rem;
-  max-width: 46rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  align-items: start;
+  gap: 1.5rem 2rem;
   width: 100%;
-  margin: 1.25rem auto 0;
+  margin: clamp(1rem, 4vw, 2.5rem) auto 0;
 }
 
-.event-footer-email {
-  overflow-wrap: anywhere;
+.event-footer-group {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.event-footer-group p {
+  color: #e3dfd1;
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+.event-footer-title {
+  color: #ffd66e;
+  font: clamp(0.8rem, 1.7vw, 1.15rem)/1.6 "Press Start 2P", monospace;
+}
+
+.event-footer-nav {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.event-footer-link {
+  width: fit-content;
+  color: #f7f0df;
+  line-height: 1.5;
   text-decoration: underline;
-  text-underline-offset: 0.25em;
+  text-decoration-color: #bda376;
+  text-underline-offset: 0.2em;
+  overflow-wrap: anywhere;
+}
+
+.event-footer-link:hover,
+.event-footer-link:focus-visible {
+  color: #ffd66e;
+}
+
+.event-footer-cta {
+  width: fit-content;
+  padding: 0.48rem 0.65rem;
+  border: 2px solid #9bc060;
+  background: #253b20;
+  color: #f1ffe5;
+  font: 0.65rem/1.5 "Press Start 2P", monospace;
+}
+
+.event-footer-cta:hover,
+.event-footer-cta:focus-visible {
+  background: #365328;
+}
+
+.event-prize-total {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  margin-top: 0.6rem;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid #edc266;
+  background: #251c2c;
+  color: #fff0cd;
+  font: clamp(0.65rem, 1.2vw, 0.85rem)/1.25 system-ui, sans-serif;
+  white-space: nowrap;
+}
+
+.event-prize-total strong {
+  color: #ffdf80;
+  font: clamp(1.1rem, 2vw, 1.8rem)/1 "HacFusion Voxel", monospace;
+}
+
+.event-prize-total--desktop {
+  position: absolute;
+  z-index: 1;
+  top: 27.5%;
+  left: 50%;
+  margin-top: 0;
+  transform: translate(-50%, -50%);
 }

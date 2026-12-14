@@ -1,14 +1,14 @@
-import { CONTACT_EMAIL, EVENT_NAME, PRIZES, PRIZE_POOL, REGISTRATION_FEE, formatPrize } from "./event-details.js";
+import { CONTACT_EMAIL, EVENT_NAME, EVENT_WINDOW, PRIZES, PRIZE_POOL, REGISTRATION_FEE, SUBMISSION_DEADLINE_LABEL, formatPrize } from "./event-details.js";
 import{Q as e,X as t,Y as n,at as r,et as i,it as a,ln as o,mn as s,pn as c,rt as l}from"./index-D6l1-94a.js";var u=s(c(),1);function d(){!a.current&&l();let[e]=(0,u.useState)(r.current);return e}var f=`/assets/faq-sunset-background-cggdipj9.webp`,p=`/assets/faq-cherry-blossom-tree-BwytJrdZ.webp`,m=`/assets/faq-tab-sand-texture-CavQklnk.webp`,h=o(),g=[
-  {question:`What is ${EVENT_NAME}?`,answer:`${EVENT_NAME} is a 24-hour virtual hackathon from 10 February, 12:00 AM IST to 11 February 2027, 12:00 AM IST.`},
+  {question:`What is ${EVENT_NAME}?`,answer:`${EVENT_NAME} is a virtual hackathon running from 15 December 2026 through 10 February 2027.`},
   {question:`What is the registration fee and refund policy?`,answer:`Registration costs ₹${REGISTRATION_FEE} per team and is non-refundable.`},
   {question:`How do we pay the registration fee?`,answer:`This preview does not accept payments. For registration and payment details, email ${CONTACT_EMAIL}.`},
-  {question:`What are the stages of the hackathon?`,answer:`Register and form a team, then build and submit online from 10 to 11 February 2027. Evaluation is on 20 February and final results are on 24 February.`},
+  {question:`What are the stages of the hackathon?`,answer:`Register, form a team, and submit online during ${EVENT_WINDOW}. Evaluation is on 20 February and final results are on 24 February.`},
   {question:`What do we need for the virtual hackathon?`,answer:`A computer, internet access, and the tools your team needs to build and share your project.`},
   {question:`Which academic years and branches can participate?`,answer:`Students from any academic year and branch can participate.`},
   {question:`How many members can a team have?`,answer:`Each team must have 3–4 members.`},
-  {question:`When does registration open and close?`,answer:`Registration opens on 14 December 2026 and closes on 10 February 2027 at 12:00 AM IST.`},
-  {question:`When are projects due?`,answer:`Submit your project by 11 February 2027 at 12:00 AM IST. Check the problem statement for the required deliverables.`},
+  {question:`When does registration open and close?`,answer:`Registration opens on 15 December 2026 and closes on ${SUBMISSION_DEADLINE_LABEL}.`},
+  {question:`When are projects due?`,answer:`Submit your project by ${SUBMISSION_DEADLINE_LABEL}. Check the problem statement for the required deliverables.`},
   {question:`Can we use ChatGPT during the competition?`,answer:`Yes. You may use open-source tools, but make sure you understand your solution and approach.`},
   {question:`What is the prize pool?`,answer:`The total prize pool is ${formatPrize(PRIZE_POOL)}. First place receives ${formatPrize(PRIZES[0].amount)}, second place receives ${formatPrize(PRIZES[1].amount)}, and third place receives ${formatPrize(PRIZES[2].amount)}.`},
   {question:`Can teammates be from different colleges?`,answer:`Yes, participants from different colleges can form a team.`},

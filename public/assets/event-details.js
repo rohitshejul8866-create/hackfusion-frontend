@@ -1,6 +1,8 @@
 export const EVENT_NAME = "HacFusion 5.0";
 export const CONTACT_EMAIL = "Hackfusion5.0@gmail.com";
-export const EVENT_START = "2027-02-10T00:00:00+05:30";
+export const EVENT_WINDOW = "15 Dec 2026 – 10 Feb 2027";
+export const SUBMISSION_DEADLINE = "2027-02-10T23:59:59+05:30";
+export const SUBMISSION_DEADLINE_LABEL = "10 February 2027 at 11:59 PM IST";
 export const REGISTRATION_FEE = 49;
 
 export const PRIZES = [
@@ -24,27 +26,27 @@ export function formatPrize(amount) {
 export const SCHEDULE = [
   {
     title: "Registration",
-    date: "14 Dec 2026 – 10 Feb 2027",
+    date: EVENT_WINDOW,
     icon: "📜",
     blurb: "Register your team of 3–4 participants.",
-    time: "Closes 10 Feb at 12:00 AM IST",
+    time: `Closes ${SUBMISSION_DEADLINE_LABEL}`,
     details: ["Open the Register page to enter your team details.", "Registration fee: ₹49 per team, non-refundable."],
   },
   {
     title: "Team Formation",
-    date: "14 Dec 2026 – 10 Feb 2027",
+    date: EVENT_WINDOW,
     icon: "🔦",
-    blurb: "Choose your teammates and assign roles before the hackathon starts.",
-    time: "Complete your team by 10 Feb at 12:00 AM IST",
+    blurb: "Choose your teammates and assign roles so you can start building.",
+    time: `Complete your team by ${SUBMISSION_DEADLINE_LABEL}`,
     details: ["Choose a team lead and assign responsibilities.", "Set up your shared workspace and communication channel."],
   },
   {
     title: "Online Submission",
-    date: "10–11 Feb 2027",
+    date: EVENT_WINDOW,
     icon: "⚖️",
-    blurb: "Build and submit your project online during the 24-hour hackathon.",
-    time: "10 Feb, 12:00 AM – 11 Feb, 12:00 AM IST",
-    details: ["Submit your project before the 24-hour window closes.", "Include the deliverables listed in the problem statement."],
+    blurb: "Build at your own pace and submit your project online by 10 February.",
+    time: `Closes ${SUBMISSION_DEADLINE_LABEL}`,
+    details: ["Submissions are accepted throughout the event window.", "Include the deliverables listed in the problem statement."],
   },
   {
     title: "Evaluation Round",

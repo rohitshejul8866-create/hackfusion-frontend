@@ -1,4 +1,4 @@
-import { CONTACT_EMAIL, EVENT_NAME, PRIZES, PRIZE_POOL, REGISTRATION_FEE, formatPrize } from "./event-details.js";
+import { CONTACT_EMAIL, EVENT_NAME, EVENT_WINDOW, PRIZES, PRIZE_POOL, REGISTRATION_FEE, SUBMISSION_DEADLINE_LABEL, formatPrize } from "./event-details.js";
 import{ln as e,mn as t,pn as n}from"./index-D6l1-94a.js";var r=t(n(),1),i=`/assets/book-DIyK88xw.webp`,a=`/assets/arrow_next-CQXwgj35.webp`,o=`/assets/arrow_prev-45Q5LmzA.webp`,s=e(),c=220,l=85,u=240;function d({text:e,index:t,total:n,phase:r}){let[i,...a]=e.split(`
 `);return(0,s.jsxs)(`div`,{className:`absolute inset-0 text-[#2c1d11]`,children:[(0,s.jsxs)(`div`,{className:`absolute top-[6.5%] right-[14%] text-[clamp(9px,2.2cqw,14px)] text-[#5c4033] font-bold ${r===`hidden`?`opacity-0`:``}`,children:[`Page `,t+1,` of `,n]}),(0,s.jsxs)(`div`,{className:`absolute left-[13.5%] right-[12.5%] top-[11.5%] bottom-[12.5%] overflow-hidden break-words max-[600px]:left-[11%] max-[600px]:right-[11%] max-[600px]:top-[9.5%] max-[600px]:bottom-[10%]`,"aria-live":`polite`,children:[(0,s.jsx)(`h2`,{className:`mb-[.7em] text-center text-[clamp(13px,3.8cqw,24px)] font-bold min-[601px]:text-[clamp(11px,3.2cqw,21px)] leading-[1.3] text-[#3b1d0e] tracking-[0.05em] uppercase max-[600px]:text-[clamp(10px,3.1cqw,16px)] max-[600px]:leading-[1.2] ${r===`hidden`?`opacity-0`:r===`out`?`[animation:mcb-line-out_220ms_ease-in_forwards]`:r===`in`?`opacity-0 [animation:mcb-line-in_220ms_ease-out_forwards]`:``} motion-reduce:[animation-duration:1ms]`,children:i}),(0,s.jsx)(`div`,{className:`whitespace-pre-wrap text-[clamp(9px,2.5cqw,17px)] leading-[1.65] min-[601px]:text-[clamp(8.5px,2.2cqw,15px)] break-words [overflow-wrap:anywhere] max-[600px]:text-[clamp(7.5px,2.1cqw,12.5px)] max-[600px]:leading-[1.45]`,children:a.map((e,n)=>{let i=e.trim().startsWith(`-`),a=e.trim().startsWith(`  -`)||e.trim().startsWith(`-   -`)||e.startsWith(`  `)&&e.trim().startsWith(`-`);return(0,s.jsx)(`span`,{className:`block min-h-[1.4em] max-[600px]:min-h-[1.2em] break-words [overflow-wrap:anywhere] ${i?`pl-[1.2em] -indent-[1.2em] my-[0.15em]`:``} ${a?`pl-[2.4em] -indent-[1.2em] my-[0.1em] text-[#422c1b]`:``} ${r===`hidden`?`opacity-0`:r===`out`?`[animation:mcb-line-out_220ms_ease-in_forwards]`:r===`in`?`opacity-0 [animation:mcb-line-in_220ms_ease-out_forwards] [animation-delay:calc(var(--line-index)_*_85ms)]`:``} motion-reduce:[animation-duration:1ms] motion-reduce:[animation-delay:0ms]`,style:{"--line-index":n+1},children:e.replace(/^\s*-\s*/,`• `)},`${t}-${n}`)})})]})]})}function f({pages:e=[
 `WELCOME TO ${EVENT_NAME.toUpperCase()}
@@ -8,16 +8,17 @@ SCHEDULE BEFORE THE EVENT.`,
 `TEAM & EVENT FORMAT
 
 - EACH TEAM MUST HAVE 3–4 MEMBERS.
-- THIS IS A 24-HOUR VIRTUAL
-  HACKATHON.
+- VIRTUAL HACKATHON:
+  ${EVENT_WINDOW.toUpperCase()}.
 - REGISTER AND FORM YOUR TEAM BY
-  10 FEBRUARY, 12:00 AM IST.`,
+  ${SUBMISSION_DEADLINE_LABEL.toUpperCase()}.`,
 `REGISTRATION & PROJECTS
 
 - FEE: ₹${REGISTRATION_FEE} PER TEAM, NON-REFUNDABLE.
-- BUILD AND SUBMIT ONLINE FROM
-  10 FEB, 12:00 AM IST TO
-  11 FEB, 12:00 AM IST.
+- BUILD AND SUBMIT ONLINE DURING
+  THE EVENT WINDOW.
+- SUBMISSIONS CLOSE:
+  ${SUBMISSION_DEADLINE_LABEL.toUpperCase()}.
 - FOLLOW THE DELIVERABLES LISTED
   IN THE PROBLEM STATEMENT.`,
 `FAIR PLAY & SCHEDULE
