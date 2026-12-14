@@ -215,6 +215,13 @@
   transform: scaleX(-1);
 }
 
+.event-hero-sticker--creeper {
+  top: max(4.75rem, 10%);
+  right: max(4%, calc((100% - 63rem) / 2));
+  width: clamp(2.5rem, 5.5vw, 4.5rem);
+  rotate: 8deg;
+}
+
 .event-hero-sticker--frog {
   top: 47%;
   left: max(3%, calc((100% - 66rem) / 2));
@@ -234,6 +241,10 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .event-hero-sticker--creeper {
+    animation: event-creeper-sway 4.8s ease-in-out infinite;
+  }
+
   .event-hero-sticker--frog {
     animation: event-frog-hop 4.8s ease-in-out infinite;
   }
@@ -241,6 +252,11 @@
   .event-hero-sticker--bee {
     animation: event-bee-float 3.8s ease-in-out infinite;
   }
+}
+
+@keyframes event-creeper-sway {
+  0%, 100% { transform: rotate(0); }
+  50% { transform: translateY(-5%) rotate(-6deg); }
 }
 
 @keyframes event-frog-hop {
@@ -258,6 +274,12 @@
     top: max(4.5rem, 9%);
     left: 4%;
     width: clamp(2.25rem, 12vw, 3.5rem);
+  }
+
+  .event-hero-sticker--creeper {
+    top: max(4.5rem, 9%);
+    right: 4%;
+    width: clamp(1.5rem, 7vw, 2.5rem);
   }
 
   .event-hero-sticker--frog {

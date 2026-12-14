@@ -62,6 +62,9 @@ import{$ as e,$t as t,A as n,At as r,B as i,Bt as a,C as o,Ct as s,D as c,Dt as 
       (0,X.jsx)(`source`,{media:`(prefers-reduced-motion: reduce)`,srcSet:`/assets/hero-chicken-still.png`}),
       (0,X.jsx)(`img`,{src:`/assets/chicken-flapping-B70daHYk.webp`,alt:``,width:300,height:319,draggable:false})
     ]}),
+    (0,X.jsx)(`span`,{className:`event-hero-sticker event-hero-sticker--creeper`,children:
+      (0,X.jsx)(`img`,{src:`/assets/hero-creeper.png`,alt:``,width:150,height:314,draggable:false})
+    }),
     (0,X.jsxs)(`picture`,{className:`event-hero-sticker event-hero-sticker--frog`,children:[
       (0,X.jsx)(`source`,{media:`(prefers-reduced-motion: reduce)`,srcSet:`/assets/hero-frog-still.png`}),
       (0,X.jsx)(`img`,{src:`/assets/cold-frog-5Kz-Rb-K.gif`,alt:``,width:300,height:225,draggable:false})
