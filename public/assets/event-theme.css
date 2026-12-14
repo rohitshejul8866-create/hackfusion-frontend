@@ -183,3 +183,75 @@
   margin-top: 0;
   transform: translate(-50%, -50%);
 }
+
+.event-hero-stickers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+.event-hero-sticker {
+  position: absolute;
+  display: block;
+  filter: drop-shadow(3px 5px 0 rgb(22 16 9 / 45%));
+}
+
+.event-hero-sticker img {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+.event-hero-sticker--frog {
+  top: 47%;
+  left: max(3%, calc((100% - 66rem) / 2));
+  width: clamp(5.25rem, 13vw, 10.5rem);
+  rotate: -8deg;
+}
+
+.event-hero-sticker--frog img {
+  transform: scaleX(-1);
+}
+
+.event-hero-sticker--bee {
+  top: 38%;
+  right: max(3%, calc((100% - 66rem) / 2));
+  width: clamp(4.75rem, 11vw, 9rem);
+  rotate: 9deg;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .event-hero-sticker--frog {
+    animation: event-frog-hop 4.8s ease-in-out infinite;
+  }
+
+  .event-hero-sticker--bee {
+    animation: event-bee-float 3.8s ease-in-out infinite;
+  }
+}
+
+@keyframes event-frog-hop {
+  0%, 55%, 82%, 100% { translate: 0 0; }
+  68% { translate: 0 -10%; }
+}
+
+@keyframes event-bee-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: -4% -12%; }
+}
+
+@media (max-width: 767px) {
+  .event-hero-sticker--frog {
+    top: 24%;
+    left: 3%;
+    width: clamp(2.25rem, 11vw, 4rem);
+  }
+
+  .event-hero-sticker--bee {
+    top: 22%;
+    right: 3%;
+    width: clamp(2rem, 10.5vw, 3.75rem);
+  }
+}
