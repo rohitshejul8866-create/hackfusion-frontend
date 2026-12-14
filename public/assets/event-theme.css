@@ -204,6 +204,17 @@
   image-rendering: pixelated;
 }
 
+.event-hero-sticker--chicken {
+  top: max(4.75rem, 10%);
+  left: max(4%, calc((100% - 63rem) / 2));
+  width: clamp(3.5rem, 9vw, 7.25rem);
+  rotate: -10deg;
+}
+
+.event-hero-sticker--chicken img {
+  transform: scaleX(-1);
+}
+
 .event-hero-sticker--frog {
   top: 47%;
   left: max(3%, calc((100% - 66rem) / 2));
@@ -243,6 +254,12 @@
 }
 
 @media (max-width: 767px) {
+  .event-hero-sticker--chicken {
+    top: max(4.5rem, 9%);
+    left: 4%;
+    width: clamp(2.25rem, 12vw, 3.5rem);
+  }
+
   .event-hero-sticker--frog {
     top: 24%;
     left: 3%;
