@@ -1,3 +1,4 @@
+import authRoutes from './routes/auth.js';
 import express from 'express';
 import helmet from 'helmet';
 import cors from 'cors';
@@ -8,6 +9,7 @@ import {registration} from './validators/registration.js';
 const app=express();
 app.use(helmet(),cors({origin:process.env.CORS_ORIGIN||'http://127.0.0.1:4173'}),express.json({limit:'32kb'}),rateLimit({windowMs:60000,limit:100}));
 app.use('/api/auth',rateLimit({windowMs:60000,limit:10}));
+app.use('/api/auth', authRoutes);
 const credentials=z.object({email:z.string().email().max(254),password:z.string().min(12).max(128)}).strict();
 const fail=(res,status)=>res.status(status).json({error:'Request failed'});
 app.get('/api/health',(_,res)=>res.json({status:'ok'}));
