@@ -1,17 +1,23 @@
-name: Backend checks
+name: HackFusion checks
 
 on:
   pull_request:
     paths:
       - backend/**
+      - public/**
       - .github/workflows/backend-checks.yml
+      - Dockerfile
+      - .dockerignore
   push:
     branches:
       - feature/backend
       - main
     paths:
       - backend/**
+      - public/**
       - .github/workflows/backend-checks.yml
+      - Dockerfile
+      - .dockerignore
   workflow_dispatch:
 
 permissions:
@@ -20,6 +26,17 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: local-fixture-password
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
     defaults:
       run:
         working-directory: backend
@@ -33,3 +50,33 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm test
+      - name: Verify migration and row-level authorization
+        env:
+          POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
+        run: |
+          cat tests/database-fixture.sql database/schema.sql \
+              database/migrations/001_expand_schema.sql tests/database-seed.sql \
+              database/migrations/20*.sql tests/database-authorization.sql |
+            docker exec -i "$POSTGRES_CONTAINER" psql -U postgres -v ON_ERROR_STOP=1
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser
+      - run: npm audit --omit=dev --audit-level=high
+      - name: Build and smoke-test production image
+        run: |
+          docker build --tag hackfusion-ci --file ../Dockerfile ..
+          container=$(docker run --detach --env APP_ORIGIN=https://staging.example.test \
+            --env SUPABASE_URL=http://127.0.0.1:1 --env SUPABASE_ANON_KEY=fixture-key hackfusion-ci)
+          trap 'docker logs "$container"; docker rm --force "$container" >/dev/null' EXIT
+          docker exec "$container" node --input-type=module -e '
+            import { setTimeout as wait } from "node:timers/promises";
+            for (let attempt = 0; attempt < 20; attempt++) {
+              try {
+                const health = await fetch("http://127.0.0.1:5000/api/health");
+                const ui = await fetch("http://127.0.0.1:5000/dashboard");
+                if (health.ok && (await health.json()).status === "ok" && ui.ok &&
+                    (await ui.text()).includes("index-D6l1-94a.js")) process.exit(0);
+              } catch {}
+              await wait(250);
+            }
+            process.exit(1);
+          '
