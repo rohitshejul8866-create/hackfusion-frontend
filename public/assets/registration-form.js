@@ -1,3 +1,5 @@
+import { api } from './api-client.js';
+
 const fields = [
   { name: "teamName", label: "Team name", required: true },
   { name: "leaderName", label: "Team leader name", required: true },
@@ -13,6 +15,28 @@ export function createRegistrationForm(react, jsxRuntime) {
 
   return function RegistrationForm() {
     const [summary, setSummary] = useState([]);
+    const [busy, setBusy] = useState(false);
+    const [sent, setSent] = useState(false);
+    const [message, setMessage] = useState('');
+    const [signInNeeded, setSignInNeeded] = useState(false);
+
+    async function submit() {
+      setBusy(true);
+      setMessage('');
+      try {
+        const body = Object.fromEntries(summary.map(({ name, value }) => [name, value]));
+        await api('/registrations', { method: 'POST', body });
+        setSent(true);
+        setMessage('Registration submitted. Your team is pending review.');
+      } catch (error) {
+        setSignInNeeded(error.status === 401);
+        setMessage(error.status === 401 ? 'Log in with a verified leader account to submit.'
+          : error.status === 403 ? 'Use the email address of the signed-in team leader.'
+            : error.issues?.[0]?.message || error.message);
+      } finally {
+        setBusy(false);
+      }
+    }
 
     function review(event) {
       event.preventDefault();
@@ -34,21 +58,23 @@ export function createRegistrationForm(react, jsxRuntime) {
       className: "hf-registration",
       children: [
         jsx("h2", { id: "registration-form-heading", children: "Team Details" }),
-        jsx("p", { children: "Enter the details for your team of 3–4. This preview lets you review your entry in this browser." }),
-        jsxs("form", {
+        jsx("p", { children: "Enter details for your team of 3–4 and review them before submitting." }),
+        !sent && jsxs("form", {
           onSubmit: review,
           onInput: (event) => {
             event.target.setCustomValidity("");
             setSummary([]);
+            setMessage('');
+            setSignInNeeded(false);
           },
           children: [
             ...fields.map(({ name, label, type = "text", required = false }) => jsxs("label", {
               children: [
                 jsx("span", { children: label }),
-                jsx("input", { name, type, required, maxLength: type === "email" ? 254 : 100 }),
+                jsx("input", { name, type, required, disabled: busy, maxLength: type === "email" ? 254 : 100 }),
               ],
             }, name)),
-            jsx("button", { type: "submit", children: "Review Registration" }),
+            jsx("button", { type: "submit", disabled: busy, children: "Review Registration" }),
           ],
         }),
         jsx("div", {
@@ -63,9 +89,14 @@ export function createRegistrationForm(react, jsxRuntime) {
                   children: [jsx("dt", { children: label }), jsx("dd", { children: value })],
                 }, name)),
               }),
+              !sent && jsx('button', { type: 'button', disabled: busy, onClick: submit,
+                children: busy ? 'Submitting…' : 'Submit registration' }),
             ],
           }),
         }),
+        jsx('p', { role: 'status', children: message }),
+        signInNeeded && jsx('a', { href: '/login', children: 'Log in' }),
+        sent && jsx('a', { href: '/dashboard', children: 'View team dashboard' }),
       ],
     });
   };

@@ -56,3 +56,25 @@
 .hf-registration-review dl {
   margin-top: 0.75rem;
 }
+
+.hf-account-page {
+  margin: clamp(4rem, 12vh, 8rem) auto;
+  max-width: min(48rem, 94vw);
+  background: #1c1c20;
+  color: #fff;
+}
+
+.hf-account-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.hf-registration button:disabled {
+  opacity: 0.65;
+}
+
+.hf-registration a {
+  color: #a7e97d;
+  text-decoration: underline;
+}

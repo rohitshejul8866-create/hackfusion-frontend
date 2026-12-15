@@ -64,3 +64,27 @@ test('change-password requires a bearer token', async () => {
     assert.equal(response.status, 401);
     assert.deepEqual(await response.json(), { error: 'Request failed' });
 });
+
+test('CORS preflight allows the configured frontend origin', async () => {
+    const response = await fetch(`${origin}/api/health`, {
+        method: 'OPTIONS',
+        headers: { Origin: 'http://127.0.0.1:4173', 'Access-Control-Request-Method': 'GET' }
+    });
+    assert.equal(response.status, 204);
+    assert.equal(response.headers.get('access-control-allow-origin'), 'http://127.0.0.1:4173');
+});
+
+test('oversized inputs are rejected before auth handlers run', async () => {
+    const response = await post('login', { email: 'test@example.com', password: 'x'.repeat(33_000) });
+    assert.equal(response.status, 413);
+});
+
+test('auth requests are rate limited', async () => {
+    let response;
+    for (let attempt = 0; attempt <= 10; attempt++) {
+        response = await post('login', { email: 'invalid', password: 'too-short' });
+        await response.text();
+        if (response.status === 429) break;
+    }
+    assert.equal(response.status, 429);
+});
