@@ -36,6 +36,7 @@ export function createAccountForms(react, jsxRuntime) {
         jsx('button', { disabled: busy, children: busy ? 'Creating account…' : 'Create account' }),
       ] }),
       jsx('p', { role: 'status', children: message }),
+      jsx('a', { href: '/login', children: 'Go to login' }),
     ]);
   }
 

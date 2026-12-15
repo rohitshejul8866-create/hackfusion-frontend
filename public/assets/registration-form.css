@@ -58,10 +58,18 @@
 }
 
 .hf-account-page {
-  margin: clamp(4rem, 12vh, 8rem) auto;
-  max-width: min(48rem, 94vw);
-  background: #1c1c20;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  min-height: 100svh;
+  padding: clamp(4rem, 12vh, 8rem) 1rem 3rem;
+  background: linear-gradient(#1116, #111c), url('/assets/login_bg-SGwH5Mq3.webp') center / cover #1c1c20;
   color: #fff;
+}
+
+.hf-account-page > .hf-registration {
+  width: min(100%, 40rem);
+  background-color: #1c1c20;
 }
 
 .hf-account-actions {
