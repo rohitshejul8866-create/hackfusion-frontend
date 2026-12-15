@@ -1,0 +1,35 @@
+name: Backend checks
+
+on:
+  pull_request:
+    paths:
+      - backend/**
+      - .github/workflows/backend-checks.yml
+  push:
+    branches:
+      - feature/backend
+      - main
+    paths:
+      - backend/**
+      - .github/workflows/backend-checks.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
