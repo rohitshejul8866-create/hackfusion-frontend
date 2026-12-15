@@ -43,16 +43,24 @@ export async function signInLeader(email, password) {
   await sdk.signInWithEmailAndPassword(auth, email, password);
 }
 
-export async function registerLeader(team, password) {
+export async function createLeaderAccount(email, password) {
+  const { sdk, auth } = await services();
+  await sdk.createUserWithEmailAndPassword(auth, email, password);
+}
+
+export async function signInWithGitHub() {
+  const { sdk, auth } = await services();
+  const provider = new sdk.GithubAuthProvider();
+  provider.addScope("user:email");
+  await sdk.signInWithPopup(auth, provider, sdk.browserPopupRedirectResolver);
+}
+
+export async function registerLeader(team) {
   const { sdk, auth, db } = await services();
   await auth.authStateReady();
-  let leader = auth.currentUser;
-  if (leader && leader.email?.toLowerCase() !== team.leaderEmail.toLowerCase()) {
-    throw serviceError("site/different-leader");
-  }
-  if (!leader) {
-    ({ user: leader } = await sdk.createUserWithEmailAndPassword(auth, team.leaderEmail, password));
-  }
+  const leader = auth.currentUser;
+  if (!leader) throw serviceError("site/leader-sign-in-required");
+  if (!leader.email) throw serviceError("site/leader-email-missing");
   const teamRef = sdk.doc(db, "teams", leader.uid);
   await sdk.runTransaction(db, async transaction => {
     const existing = await transaction.get(teamRef);
@@ -98,9 +106,14 @@ export async function resetLeaderPassword(code, password) {
 
 const errorMessages = {
   "site/firebase-not-configured": "Firebase is not configured for this site yet.",
-  "site/different-leader": "Sign out of the current leader account before registering a different email.",
+  "site/leader-sign-in-required": "Sign in before submitting your team details.",
+  "site/leader-email-missing": "This account has no email available. Use an account with an email address.",
   "site/team-already-registered": "This leader already has a team. Open the dashboard to view it.",
   "auth/email-already-in-use": "An account already exists for this email. Sign in to continue.",
+  "auth/account-exists-with-different-credential": "This email already has an account using a different sign-in method. Continue with that method.",
+  "auth/popup-blocked": "Allow pop-ups for this site and try GitHub sign-in again.",
+  "auth/popup-closed-by-user": "The GitHub sign-in window was closed. Try again when ready.",
+  "auth/unauthorized-domain": "This site’s domain is not authorized for Firebase sign-in.",
   "auth/invalid-credential": "The email or password is incorrect.",
   "auth/user-not-found": "The email or password is incorrect.",
   "auth/wrong-password": "The email or password is incorrect.",
@@ -109,7 +122,7 @@ const errorMessages = {
   "auth/password-does-not-meet-requirements": "Choose a password that meets this site's password policy.",
   "auth/invalid-action-code": "This reset link is invalid or has already been used. Request a new one.",
   "auth/expired-action-code": "This reset link has expired. Request a new one.",
-  "auth/operation-not-allowed": "Email/password sign-in is disabled in Firebase.",
+  "auth/operation-not-allowed": "This sign-in method is disabled in Firebase.",
   "auth/too-many-requests": "Too many attempts. Wait a few minutes before trying again.",
   "auth/network-request-failed": "Unable to reach Firebase. Check your connection and try again.",
   "permission-denied": "Firebase did not allow this team operation. Contact the event organizers.",

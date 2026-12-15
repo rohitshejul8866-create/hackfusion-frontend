@@ -1,6 +1,6 @@
 @font-face {
-  font-family: "HacFusion Voxel";
-  src: url("./hacfusion-voxel.ttf") format("truetype");
+  font-family: "CodeCraft Voxel";
+  src: url("./codecraft-voxel.ttf") format("truetype");
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -11,7 +11,7 @@
   justify-items: center;
   gap: 0.08em;
   max-width: 100%;
-  font: clamp(2.45rem, 8.4vw, 6.35rem)/0.95 "HacFusion Voxel", "Press Start 2P", monospace;
+  font: clamp(2.45rem, 8.4vw, 6.35rem)/0.95 "CodeCraft Voxel", "Press Start 2P", monospace;
   text-align: center;
   text-transform: uppercase;
 }
@@ -35,13 +35,6 @@
   filter: drop-shadow(0.027em 0.033em #3c3734)
     drop-shadow(0.016em 0.042em #4b4540)
     drop-shadow(0.019em 0.044em #211e1a);
-}
-
-.event-wordmark span + span {
-  font-size: 0.72em;
-  color: #a8e063;
-  background-image: repeating-linear-gradient(0deg, transparent 0 0.16em, #24551855 0.16em 0.18em),
-    linear-gradient(#d8f8a0 18%, #a9df68 45%, #528e32 65%, #a3cf60 100%);
 }
 
 .event-countdown {
@@ -70,7 +63,7 @@
   padding-inline: 0.125rem;
   background: radial-gradient(ellipse at center, color-mix(in srgb, var(--prize-glow) 23%, #101018), #101018 75%);
   color: var(--prize-ink);
-  font: clamp(0.8rem, 2.1cqw, 2.15rem)/1 "HacFusion Voxel", monospace;
+  font: clamp(0.8rem, 2.1cqw, 2.15rem)/1 "CodeCraft Voxel", monospace;
   text-align: center;
   text-shadow: 0.065em 0.09em #100d16, 0 0 0.6em var(--prize-glow);
   white-space: nowrap;
@@ -172,7 +165,7 @@
 
 .event-prize-total strong {
   color: #ffdf80;
-  font: clamp(1.1rem, 2vw, 1.8rem)/1 "HacFusion Voxel", monospace;
+  font: clamp(1.1rem, 2vw, 1.8rem)/1 "CodeCraft Voxel", monospace;
 }
 
 .event-prize-total--desktop {
@@ -389,5 +382,16 @@
 
   @keyframes event-creeper-highlight {
     50% { filter: drop-shadow(0 0 0.5rem #dcff9d); }
+  }
+}
+
+.event-scroll-stage {
+  height: 100svh;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .event-scroll-sequence {
+    height: 100vh !important;
+    height: 100svh !important;
   }
 }

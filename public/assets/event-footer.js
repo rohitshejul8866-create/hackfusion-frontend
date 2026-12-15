@@ -1,5 +1,5 @@
 import {
-  CONTACT_EMAIL, EVENT_NAME, EVENT_WINDOW, REGISTRATION_FEE, SUBMISSION_DEADLINE_LABEL,
+  CONTACT_EMAIL, EVENT_EDITION_NAME, EVENT_WINDOW, REGISTRATION_FEE, SUBMISSION_DEADLINE_LABEL,
 } from "./event-details.js";
 
 const eventLinks = [
@@ -40,7 +40,7 @@ export function createEventFooter({ jsx, jsxs }, Link) {
           className: "event-footer-group",
           "aria-labelledby": "event-footer-name",
           children: [
-            jsx("h2", { id: "event-footer-name", className: "event-footer-title", children: EVENT_NAME }),
+            jsx("h2", { id: "event-footer-name", className: "event-footer-title", children: EVENT_EDITION_NAME }),
             jsx("p", { children: `Virtual hackathon · ${EVENT_WINDOW}` }),
             jsx("p", { children: `₹${REGISTRATION_FEE} per team · Non-refundable` }),
             jsx(Link, { to: "/register", className: "event-footer-cta", children: "Register Now" }),

@@ -7,6 +7,10 @@ from pathlib import Path
 
 
 class FrontendHandler(SimpleHTTPRequestHandler):
+    def end_headers(self):
+        self.send_header("Cache-Control", "no-store")
+        super().end_headers()
+
     def send_head(self):
         if not Path(self.translate_path(self.path)).is_file():
             self.path = "/index.html"

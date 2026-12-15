@@ -89,3 +89,47 @@
   background: #1c1c20;
   box-shadow: inset 0 0 0 3px #606650;
 }
+
+.hf-registration-auth-options {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.hf-registration-auth-options :is(a, button) {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 3rem;
+  border: 2px solid #9bd369;
+  padding: 0.65rem;
+  background: #293c22;
+  color: #f8ffed;
+  font: 0.7rem/1.6 "Press Start 2P", monospace;
+  text-align: center;
+  text-decoration: none;
+}
+
+.hf-registration-auth-options :is(a, button):is(:hover, :focus-visible) {
+  background: #3b512c;
+}
+
+.hf-contact-avatar {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+  object-position: center;
+  image-rendering: pixelated;
+}
+
+.hf-contact-steve {
+  display: grid;
+  width: 100%;
+  place-items: center;
+  background: repeating-conic-gradient(#2b4338 0 25%, #314c40 0 50%) 0 0 / 1.25rem 1.25rem;
+}
+
+.hf-contact-steve svg {
+  width: min(76%, 8rem);
+  height: auto;
+  filter: drop-shadow(4px 5px 0 #182823);
+}

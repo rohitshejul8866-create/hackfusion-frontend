@@ -1,5 +1,6 @@
-export const EVENT_NAME = "HacFusion 5.0";
-export const CONTACT_EMAIL = "Hackfusion5.0@gmail.com";
+export const EVENT_NAME = "CodeCraft";
+export const EVENT_EDITION_NAME = `${EVENT_NAME} 5.0`;
+export const CONTACT_EMAIL = "CodeCraft5.0@gmail.com";
 export const EVENT_WINDOW = "15 Dec 2026 – 10 Feb 2027";
 export const SUBMISSION_DEADLINE = "2027-02-10T23:59:59+05:30";
 export const SUBMISSION_DEADLINE_LABEL = "10 February 2027 at 11:59 PM IST";

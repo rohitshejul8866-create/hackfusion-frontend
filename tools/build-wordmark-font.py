@@ -8,12 +8,16 @@ from fontTools.pens.ttGlyphPen import TTGlyphPen
 GLYPHS = {
     "A": ".####./######/##..##/##..##/######/##..##/##..##",
     "C": ".#####/######/##..../##..../##..../######/.#####",
+    "D": "#####./######/##..##/##..##/##..##/######/#####.",
+    "E": "######/######/##..../#####./##..../######/######",
     "F": "######/######/##..../#####./#####./##..../##....",
     "H": "##..##/##..##/##..##/######/######/##..##/##..##",
     "I": "####/.##./.##./.##./.##./.##./####",
     "N": "##...##/###..##/####.##/##.####/##..###/##...##/##...##",
     "O": ".####./######/##..##/##..##/##..##/######/.####.",
+    "R": "#####./######/##..##/#####./##.##./##..##/##..##",
     "S": ".#####/######/##..../.####./....##/######/#####.",
+    "T": "######/######/..##../..##../..##../..##../..##..",
     "U": "##..##/##..##/##..##/##..##/##..##/######/.####.",
     "0": ".####./######/##..##/##..##/##..##/######/.####.",
     "1": ".##./###./.##./.##./.##./.##./####",
@@ -62,15 +66,15 @@ def main():
     font.setupHorizontalMetrics(metrics)
     font.setupHorizontalHeader(ascent=760, descent=-130)
     font.setupNameTable({
-        "familyName": "HacFusion Voxel",
+        "familyName": "CodeCraft Voxel",
         "styleName": "Regular",
-        "uniqueFontIdentifier": "HacFusion Voxel 1",
-        "fullName": "HacFusion Voxel",
-        "psName": "HacFusionVoxel-Regular",
+        "uniqueFontIdentifier": "CodeCraft Voxel 1",
+        "fullName": "CodeCraft Voxel",
+        "psName": "CodeCraftVoxel-Regular",
     })
     font.setupOS2(sTypoAscender=760, sTypoDescender=-130, usWinAscent=760, usWinDescent=130)
     font.setupPost()
-    font.save(Path(__file__).resolve().parents[1] / "public/assets/hacfusion-voxel.ttf")
+    font.save(Path(__file__).resolve().parents[1] / "public/assets/codecraft-voxel.ttf")
 
 
 if __name__ == "__main__":

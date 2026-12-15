@@ -1,6 +1,6 @@
-# HacFusion 5.0 frontend
+# CodeCraft frontend
 
-A local preview adapted from the public HackFusion frontend captured on December 14, 2026. HacFusion 5.0 is a virtual hackathon with registration and online submissions from December 15, 2026 through February 10, 2027. It contains the deployed JavaScript and CSS bundles, including lazy-loaded pages, original artwork, animations, and downloadable public resources.
+A local preview adapted from the public HackFusion frontend captured on December 14, 2026. CodeCraft is a virtual hackathon with registration and online submissions from December 15, 2026 through February 10, 2027. It contains the deployed JavaScript and CSS bundles, including lazy-loaded pages, original artwork, animations, and downloadable public resources.
 
 Run from this directory with Python 3:
 
@@ -10,14 +10,15 @@ python3 serve.py
 
 Open http://127.0.0.1:4173/. Use `python3 serve.py --port 4174` if you need another port.
 
-The frontend includes team registration, Leader Login, a team dashboard, and password recovery. Firebase Authentication handles passwords and sessions. Firestore stores team details under the authenticated leader’s UID and the rules restrict each team record to that leader. Payments and project uploads are outside this frontend flow.
+The frontend includes team registration, Leader Login, a team dashboard, and password recovery. Register Now offers Firebase email/password or GitHub sign-in. A signed-in leader can complete team registration, and an existing team opens in the dashboard. Firebase Authentication handles passwords and sessions. Firestore stores team details under the authenticated leader’s UID and the rules restrict each team record to that leader. Payments and project uploads are outside this frontend flow.
 
 ## Connect a Firebase project
 
 1. Open a project you control in the Firebase Console. Add a Web app, enable **Email/Password** in Authentication, and create a Cloud Firestore database.
 2. Copy `firebase-config.example.json` to `public/firebase-config.json` and fill in the Web app’s public Firebase config. On your web host, serve this file at `/firebase-config.json` as JSON. The config file is ignored in Git so it can be set independently in each environment.
 3. Apply `firestore.rules` to the database before opening enrollment. For a new database, this repo’s rules can be deployed with `firebase deploy --only firestore:rules --project YOUR_PROJECT_ID`. In a database that serves other apps, integrate the `/teams/{leaderUid}` rule into the existing ruleset before deploying.
-4. Add the deployed site hostname to **Authentication > Settings > Authorized domains**. Add `localhost` when using the local preview with your real Firebase project. Firebase’s hosted reset handler works by default. For an in-site handler, configure the Firebase password-reset action URL to use your site’s `/reset-password` route.
+4. Enable **GitHub** under **Authentication > Sign-in method**. Create a GitHub OAuth App with Firebase’s callback URL (for the default auth domain, `https://YOUR_PROJECT.firebaseapp.com/__/auth/handler`). Enter the GitHub Client ID and secret only in the Firebase console. The client secret does not belong in the frontend config. If you use a custom `authDomain`, allow that exact HTTPS origin in the `frame-src` directive in `public/index.html`.
+5. Add the deployed site hostname to **Authentication > Settings > Authorized domains**. Add `localhost` when using the local preview with your real Firebase project. Firebase’s hosted reset handler works by default. For an in-site handler, configure the Firebase password-reset action URL to use your site’s `/reset-password` route.
 
 The Firebase SDK is bundled in the repo. To rebuild it, run `npm ci` and then `npm run build:firebase`.
 
@@ -39,4 +40,4 @@ Use test email addresses and passwords with the emulators. The Auth emulator pri
 
 The deployed bundles were inventoried with REA 7.0.0 (evidence `ev_114a0336d93d2d3138cfa49c0c91bd3301be28f44f98587503ccd7986025fc63`). The event branding, schedule, prize breakdown, registration flow, and contact information were updated after the capture.
 
-The original HacFusion Voxel display font is checked in. To regenerate it, install the Python FontTools package and run `python3 tools/build-wordmark-font.py`.
+The original CodeCraft Voxel display font is checked in. To regenerate it, install the Python FontTools package and run `python3 tools/build-wordmark-font.py`.
