@@ -26,10 +26,14 @@ router.post('/forgot-password', async (req, res) => {
         return fail(res, 503);
     }
 
-    await client().auth.resetPasswordForEmail(
+    const { error } = await client().auth.resetPasswordForEmail(
         input.email,
         { redirectTo }
     );
+
+    if (error) {
+        return fail(res, 503);
+    }
 
     return res.status(202).json({
         message: 'If the account exists, a reset email will be sent.'
@@ -106,6 +110,45 @@ router.post('/change-password', async (req, res) => {
 
     return res.json({
         message: 'Password changed successfully'
+    });
+});
+
+
+// Complete a password reset using a one-time Supabase recovery token hash.
+// A normal login access token cannot be substituted for this credential.
+router.post('/reset-password', async (req, res) => {
+    res.set('Cache-Control', 'no-store');
+
+    const input = z.object({
+        token_hash: z.string().min(1).max(512),
+        new_password: password
+    }).strict().parse(req.body);
+
+    const db = client();
+    const { data, error } = await db.auth.verifyOtp({
+        token_hash: input.token_hash,
+        type: 'recovery'
+    });
+
+    if (error || !data.session || !data.user?.email_confirmed_at) {
+        return fail(res, 401);
+    }
+
+    // verifyOtp signs this isolated, per-request client in as the recovered user.
+    const updated = await db.auth.updateUser({
+        password: input.new_password
+    });
+
+    if (updated.error) {
+        await db.auth.signOut({ scope: 'local' });
+        return fail(res, 400);
+    }
+
+    const signOut = await db.auth.signOut({ scope: 'global' });
+
+    return res.json({
+        message: 'Password reset successfully',
+        sessions_revoked: !signOut.error
     });
 });
 
