@@ -197,17 +197,6 @@
   image-rendering: pixelated;
 }
 
-.event-hero-sticker--chicken {
-  top: 33%;
-  left: 15.5%;
-  width: clamp(2.75rem, 6vw, 4.5rem);
-  rotate: -10deg;
-}
-
-.event-hero-sticker--chicken img {
-  transform: scaleX(-1);
-}
-
 .event-hero-sticker--frog {
   top: 47%;
   left: max(3%, calc((100% - 66rem) / 2));
@@ -247,12 +236,6 @@
 }
 
 @media (max-width: 767px) {
-  .event-hero-sticker--chicken {
-    top: max(4.25rem, 10%);
-    left: 46%;
-    width: clamp(2rem, 9vw, 3rem);
-  }
-
   .event-hero-sticker--frog {
     top: 24%;
     left: 3%;
@@ -266,127 +249,59 @@
   }
 }
 
-.event-hero-creepers {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.event-hero-creeper {
-  --burst-distance: clamp(0.55px, 0.105vw, 1.45px);
-  position: absolute;
-  top: max(4.75rem, 10%);
-  width: clamp(4rem, 10vw, 7rem);
-  aspect-ratio: 150 / 314;
-  display: grid;
-  place-items: center;
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
-  pointer-events: auto;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.event-hero-creeper--left {
-  left: max(2%, calc((100% - 69rem) / 2));
-}
-
-.event-hero-creeper--right {
-  right: max(2%, calc((100% - 69rem) / 2));
-}
-
-.event-hero-creeper:focus-visible {
-  outline: 2px solid #efffc3;
-  outline-offset: 4px;
-}
-
-.event-hero-creeper-art,
-.event-hero-creeper-art img {
-  display: block;
-  width: 100%;
-}
-
-.event-hero-creeper-art img {
-  height: auto;
-  image-rendering: pixelated;
-  filter: drop-shadow(3px 5px 0 rgb(22 16 9 / 45%));
-}
-
-.event-hero-creeper--left img {
-  scale: -1 1;
-}
-
-.event-hero-creeper-pixels {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.event-hero-creeper-pixel {
-  position: absolute;
-  top: 53%;
-  left: 50%;
-  width: clamp(0.25rem, 0.9vw, 0.72rem);
-  aspect-ratio: 1;
-  background: #d0fa88;
-  box-shadow: 1px 1px #597b39;
-  animation: event-creeper-pixel-burst 530ms 330ms ease-out both;
-}
-
-.event-hero-creeper-pixel:nth-child(3n) {
-  background: #a5e8ff;
-}
-
-.event-hero-creeper-pixel:nth-child(3n + 1) {
-  background: #ffe59a;
-}
-
-.event-hero-creeper[data-bursting="true"] .event-hero-creeper-art {
-  animation: event-creeper-burst 950ms ease-out both;
-}
-
-@keyframes event-creeper-burst {
-  0%, 100% { opacity: 1; transform: scale(1); filter: none; }
-  34% { opacity: 1; transform: scale(1.08); filter: brightness(1.45); }
-  42%, 74% { opacity: 0; transform: scale(0.65); filter: none; }
-}
-
-@keyframes event-creeper-pixel-burst {
-  from { opacity: 1; scale: 0.35; transform: translate(-50%, -50%); }
-  to {
-    opacity: 0;
-    scale: 1;
-    transform: translate(calc(var(--pixel-x) * var(--burst-distance)), calc(var(--pixel-y) * var(--burst-distance))) rotate(var(--pixel-turn));
-  }
-}
-
-@media (max-width: 767px) {
-  .event-hero-creeper {
-    top: max(4.5rem, 9%);
-    width: clamp(2.4rem, 10.5vw, 3.75rem);
-  }
-
-  .event-hero-creeper--left { left: 3%; }
-  .event-hero-creeper--right { right: 3%; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .event-hero-creeper-pixels {
-    display: none;
-  }
-
-  .event-hero-creeper[data-bursting="true"] .event-hero-creeper-art {
-    animation: event-creeper-highlight 400ms ease-out;
-  }
-
-  @keyframes event-creeper-highlight {
-    50% { filter: drop-shadow(0 0 0.5rem #dcff9d); }
-  }
-}
-
 .event-scroll-stage {
   height: 100svh;
+}
+
+.event-participate-banner {
+  container-type: inline-size;
+}
+
+.event-participate-description {
+  position: absolute;
+  inset: 12% 18%;
+  display: grid;
+  place-items: center;
+  color: #f3f0ea;
+  font: 700 clamp(0.5rem, 2.35cqw, 1.3125rem)/1.55 "Press Start 2P", monospace;
+  text-align: center;
+  text-shadow: 1px 2px 2px #111;
+}
+
+.event-berry-well {
+  position: relative;
+  z-index: 2;
+  isolation: isolate;
+  height: clamp(26rem, max(72svh, 51.2vw), 56rem);
+  overflow: hidden;
+  scroll-margin-top: 6rem;
+  background: #111b13;
+}
+
+.event-berry-well-image {
+  position: absolute;
+  inset: -14% 0 auto;
+  display: block;
+  width: 100%;
+  height: 128%;
+  object-fit: cover;
+}
+
+.event-berry-well h2 {
+  position: absolute;
+  inset: 15% 1rem auto;
+  margin: 0;
+  color: #fff0c2;
+  font: clamp(1.1rem, 3vw, 2.6rem)/1.4 "Press Start 2P", monospace;
+  text-align: center;
+  text-transform: uppercase;
+  text-shadow: 3px 4px #101913, 0 0 18px #101913;
+}
+
+@media (max-width: 600px) {
+  .event-berry-well {
+    height: clamp(17rem, 92vw, 32rem);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

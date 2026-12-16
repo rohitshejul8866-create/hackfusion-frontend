@@ -90,6 +90,35 @@
   box-shadow: inset 0 0 0 3px #606650;
 }
 
+.hf-admin-teams {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.hf-admin-teams table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.hf-admin-teams caption {
+  padding-bottom: 0.75rem;
+  font-weight: 700;
+  text-align: left;
+}
+
+.hf-admin-teams :is(th, td) {
+  padding: 0.65rem 0.75rem;
+  border-bottom: 1px solid #606650;
+  overflow-wrap: anywhere;
+}
+
+.hf-admin-teams thead {
+  background: #293c22;
+}
+
 .hf-registration-auth-options {
   display: grid;
   gap: 0.8rem;

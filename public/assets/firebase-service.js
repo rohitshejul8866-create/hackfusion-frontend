@@ -80,6 +80,29 @@ export async function readTeam(uid) {
   return snapshot.exists() ? snapshot.data() : null;
 }
 
+export async function watchAdminSession(callback, onError) {
+  const { sdk, auth } = await services();
+  return sdk.onIdTokenChanged(auth, callback, onError);
+}
+
+export async function readRegisteredTeams(after) {
+  const { sdk, db } = await services();
+  const pageSize = 50;
+  const pagination = after ? [sdk.startAfter(after)] : [];
+  const teams = sdk.query(
+    sdk.collection(db, "teams"),
+    sdk.orderBy(sdk.documentId()),
+    ...pagination,
+    sdk.limit(pageSize + 1),
+  );
+  const snapshot = await sdk.getDocs(teams);
+  const page = snapshot.docs.slice(0, pageSize);
+  return {
+    teams: page.map(team => ({ ...team.data(), id: team.id })),
+    next: snapshot.size > pageSize ? page.at(-1).id : null,
+  };
+}
+
 export async function signOutLeader() {
   const { sdk, auth } = await services();
   await sdk.signOut(auth);

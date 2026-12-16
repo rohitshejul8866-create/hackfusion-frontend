@@ -13,6 +13,7 @@ const participantLinks = [
   { label: "Team Registration", to: "/register" },
   { label: "Team Leader Login", to: "/login" },
   { label: "FAQ", to: "/faq" },
+  { label: "Admin Dashboard", to: "/admin" },
 ];
 
 export function createEventFooter({ jsx, jsxs }, Link) {

@@ -5,6 +5,10 @@ service cloud.firestore {
       return request.auth != null && request.auth.uid == leaderUid;
     }
 
+    function isAdmin() {
+      return request.auth != null && request.auth.token.admin == true;
+    }
+
     function nameField(value) {
       return value is string && value.size() > 0 && value.size() <= 100;
     }
@@ -23,6 +27,7 @@ service cloud.firestore {
 
     match /teams/{leaderUid} {
       allow get: if ownsTeam(leaderUid);
+      allow list: if isAdmin() && request.query.limit <= 51;
       allow create: if ownsTeam(leaderUid) && validTeam(request.resource.data);
     }
   }

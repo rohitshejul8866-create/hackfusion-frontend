@@ -148,22 +148,24 @@ export function createRegistrationForm(
             jsx("button", { type: "submit", disabled: busy, children: busy ? "Creating…" : "Create Account" }),
           ],
         }),
-        jsx(Link, { to: "/login?register=1", children: "Back to Firebase Email Login" }),
+        jsx(Link, { to: "/login?register=1", children: "Already have an account? Sign in" }),
+        jsx(Link, { to: "/register", children: "Choose another sign-in method" }),
       ];
     } else {
       panel = [
-        heading("Choose a Sign-in Method"),
-        jsx("p", { children: "Sign in as team leader to continue." }),
+        heading("Register Your Team"),
+        jsx("p", { children: "Create a leader account with email or continue with GitHub." }),
         jsxs("div", {
           className: "hf-registration-auth-options",
           children: [
-            jsx(Link, { to: "/login?register=1", children: "Firebase Email Login" }),
+            jsx(Link, { to: "/register?method=email", children: "Create Account with Email" }),
             jsx("button", {
-              type: "button", disabled: busy, children: busy ? "Opening GitHub…" : "GitHub Login",
+              type: "button", disabled: busy, children: busy ? "Opening GitHub…" : "Continue with GitHub",
               onClick: () => perform(signInWithGitHub, "Could not sign in with GitHub. Please try again."),
             }),
           ],
         }),
+        jsx(Link, { to: "/login?register=1", children: "Already have an account? Sign in" }),
       ];
     }
 

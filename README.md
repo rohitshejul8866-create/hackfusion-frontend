@@ -22,6 +22,20 @@ The frontend includes team registration, Leader Login, a team dashboard, and pas
 
 The Firebase SDK is bundled in the repo. To rebuild it, run `npm ci` and then `npm run build:firebase`.
 
+## Admin dashboard
+
+Open **Admin Dashboard** in the footer or visit `/admin`. An admin can sign in with an existing Firebase email/password or GitHub account and view registered teams. Firestore rules enforce the `admin` claim for the paginated team list. Team leaders can still read and register their own team.
+
+In a trusted server environment connected to the same Firebase project, use the Firebase Admin SDK to grant the claim to a specific existing account by Firebase Auth UID. Preserve any other claims on the account.
+
+```js
+const auth = getAuth(); // firebase-admin/auth, with the target project already initialized
+const account = await auth.getUser(adminUid);
+await auth.setCustomUserClaims(adminUid, { ...account.customClaims, admin: true });
+```
+
+Apply the updated Firestore rules in that project and sign out and back in to refresh the admin account's token. Keep the GitHub client secret in the Firebase Console.
+
 ## Test with local Firebase emulators
 
 Run `firebase emulators:start --only auth,firestore --project demo-hacfusion` using the Firebase CLI. Set `public/firebase-config.json` to these local test settings and open the preview on `localhost` or `127.0.0.1`.
