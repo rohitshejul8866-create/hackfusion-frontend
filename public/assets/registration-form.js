@@ -1,5 +1,5 @@
 import {
-  createLeaderAccount, firebaseErrorMessage, readTeam, registerLeader, signInWithGitHub,
+  createLeaderAccount, firebaseErrorMessage, readTeam, registerLeader, signInWithGitHub, signInWithGoogle,
   signOutLeader, watchLeader,
 } from "./firebase-service.js";
 
@@ -27,8 +27,9 @@ export function createRegistrationForm(
     const [params] = useSearchParams();
     const [leader, setLeader] = useState(null);
     const [checkingTeam, setCheckingTeam] = useState(false);
-    const [busy, setBusy] = useState(false);
+    const [pendingAction, setPendingAction] = useState("");
     const [message, setMessage] = useState("");
+    const busy = Boolean(pendingAction);
 
     useEffect(() => {
       let active = true;
@@ -65,16 +66,16 @@ export function createRegistrationForm(
       return () => { active = false; stop(); };
     }, [navigate]);
 
-    async function perform(action, errorText) {
+    async function perform(action, errorText, pending = "form") {
       if (busy) return;
-      setBusy(true);
+      setPendingAction(pending);
       setMessage("");
       try {
         await action();
       } catch (error) {
         setMessage(firebaseErrorMessage(error, errorText));
       } finally {
-        setBusy(false);
+        setPendingAction("");
       }
     }
 
@@ -154,14 +155,23 @@ export function createRegistrationForm(
     } else {
       panel = [
         heading("Register Your Team"),
-        jsx("p", { children: "Create a leader account with email or continue with GitHub." }),
+        jsx("p", { children: "Create a leader account or sign in to register your team." }),
         jsxs("div", {
-          className: "hf-registration-auth-options",
+          className: "hf-registration-auth-options hf-registration-auth-options--light",
           children: [
             jsx(Link, { to: "/register?method=email", children: "Create Account with Email" }),
             jsx("button", {
-              type: "button", disabled: busy, children: busy ? "Opening GitHub…" : "Continue with GitHub",
-              onClick: () => perform(signInWithGitHub, "Could not sign in with GitHub. Please try again."),
+              type: "button", disabled: busy,
+              children: pendingAction === "github" ? "Opening GitHub…" : "Continue with GitHub",
+              onClick: () => perform(signInWithGitHub, "Could not sign in with GitHub. Please try again.", "github"),
+            }),
+            jsxs("button", {
+              type: "button", disabled: busy,
+              onClick: () => perform(signInWithGoogle, "Could not sign in with Google. Please try again.", "google"),
+              children: [
+                jsx("img", { src: "/assets/google-sign-in-mark.png", alt: "", width: 18, height: 18 }),
+                pendingAction === "google" ? "Opening Google…" : "Continue with Google",
+              ],
             }),
           ],
         }),

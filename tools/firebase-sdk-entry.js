@@ -1,7 +1,7 @@
 export { initializeApp } from "firebase/app";
 export {
   browserLocalPersistence, browserPopupRedirectResolver, initializeAuth, connectAuthEmulator,
-  GithubAuthProvider, signInWithPopup,
+  GithubAuthProvider, GoogleAuthProvider, signInWithPopup,
   createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, onIdTokenChanged, signOut,
   sendPasswordResetEmail, verifyPasswordResetCode, confirmPasswordReset,
 } from "firebase/auth";

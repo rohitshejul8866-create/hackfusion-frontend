@@ -55,6 +55,13 @@ export async function signInWithGitHub() {
   await sdk.signInWithPopup(auth, provider, sdk.browserPopupRedirectResolver);
 }
 
+export async function signInWithGoogle() {
+  const { sdk, auth } = await services();
+  const provider = new sdk.GoogleAuthProvider();
+  provider.setCustomParameters({ prompt: "select_account" });
+  await sdk.signInWithPopup(auth, provider, sdk.browserPopupRedirectResolver);
+}
+
 export async function registerLeader(team) {
   const { sdk, auth, db } = await services();
   await auth.authStateReady();
@@ -134,8 +141,8 @@ const errorMessages = {
   "site/team-already-registered": "This leader already has a team. Open the dashboard to view it.",
   "auth/email-already-in-use": "An account already exists for this email. Sign in to continue.",
   "auth/account-exists-with-different-credential": "This email already has an account using a different sign-in method. Continue with that method.",
-  "auth/popup-blocked": "Allow pop-ups for this site and try GitHub sign-in again.",
-  "auth/popup-closed-by-user": "The GitHub sign-in window was closed. Try again when ready.",
+  "auth/popup-blocked": "Allow pop-ups for this site and try signing in again.",
+  "auth/popup-closed-by-user": "The sign-in window was closed. Try again when ready.",
   "auth/unauthorized-domain": "This site’s domain is not authorized for Firebase sign-in.",
   "auth/invalid-credential": "The email or password is incorrect.",
   "auth/user-not-found": "The email or password is incorrect.",
