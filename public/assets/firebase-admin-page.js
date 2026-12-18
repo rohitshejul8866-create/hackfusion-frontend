@@ -12,6 +12,7 @@ export function createFirebaseAdminPage({ useEffect, useRef, useState }, { jsx, 
     useEffect(() => {
       let active = true;
       let unsubscribe;
+      let refreshedUid;
 
       function report(error, user) {
         if (active) setState({
@@ -24,12 +25,15 @@ export function createFirebaseAdminPage({ useEffect, useRef, useState }, { jsx, 
         if (!active) return;
         const request = ++session.current;
         if (!user) {
+          refreshedUid = undefined;
           setState({ status: "signed-out" });
           return;
         }
         setState({ status: "loading", user });
         try {
-          const { claims } = await user.getIdTokenResult();
+          const refresh = refreshedUid !== user.uid;
+          refreshedUid = user.uid;
+          const { claims } = await user.getIdTokenResult(refresh);
           if (!active || request !== session.current) return;
           if (claims.admin !== true) {
             setState({ status: "forbidden", user });

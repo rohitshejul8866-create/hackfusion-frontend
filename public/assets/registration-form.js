@@ -1,5 +1,5 @@
 import {
-  createLeaderAccount, firebaseErrorMessage, readTeam, registerLeader, signInWithGitHub, signInWithGoogle,
+  firebaseErrorMessage, readTeam, registerLeader, signInWithGitHub, signInWithGoogle,
   signOutLeader, watchLeader,
 } from "./firebase-service.js";
 
@@ -12,7 +12,7 @@ const fields = [
 ];
 
 export function createRegistrationForm(
-  { useEffect, useState }, { jsx, jsxs }, Link, useNavigate, useSearchParams,
+  { useEffect, useState }, { jsx, jsxs }, useNavigate,
 ) {
   const heading = title => jsx("h2", { id: "registration-form-heading", children: title });
 
@@ -24,7 +24,6 @@ export function createRegistrationForm(
 
   return function RegistrationForm() {
     const navigate = useNavigate();
-    const [params] = useSearchParams();
     const [leader, setLeader] = useState(null);
     const [checkingTeam, setCheckingTeam] = useState(false);
     const [pendingAction, setPendingAction] = useState("");
@@ -79,20 +78,6 @@ export function createRegistrationForm(
       }
     }
 
-    function createAccount(event) {
-      event.preventDefault();
-      const values = new FormData(event.currentTarget);
-      const password = values.get("password");
-      if (password !== values.get("confirmPassword")) {
-        setMessage("The passwords do not match.");
-        return;
-      }
-      return perform(
-        () => createLeaderAccount(values.get("leaderEmail").trim(), password),
-        "Could not create your leader account. Please try again.",
-      );
-    }
-
     function saveTeam(event) {
       event.preventDefault();
       const form = event.currentTarget;
@@ -113,7 +98,6 @@ export function createRegistrationForm(
       type: "button", disabled: busy, children: "Sign Out",
       onClick: () => perform(signOutLeader, "Could not sign out. Please try again."),
     });
-    const showSignup = !leader && params.get("method") === "email";
     let panel;
     if (checkingTeam) {
       panel = [heading("Team Registration"), jsx("p", { role: "status", children: "Checking your team…" })];
@@ -137,33 +121,20 @@ export function createRegistrationForm(
         jsx("p", { children: "Your sign-in account did not share an email. Sign out and use an account with an email address." }),
         signOutButton(),
       ];
-    } else if (showSignup) {
-      panel = [
-        heading("Create Leader Account"),
-        jsxs("form", {
-          onSubmit: createAccount,
-          children: [
-            field("leaderEmail", "Leader email", { type: "email", maxLength: 254, autoComplete: "email", required: true }),
-            field("password", "Leader password", { type: "password", minLength: 8, autoComplete: "new-password", required: true }),
-            field("confirmPassword", "Confirm leader password", { type: "password", minLength: 8, autoComplete: "new-password", required: true }),
-            jsx("button", { type: "submit", disabled: busy, children: busy ? "Creating…" : "Create Account" }),
-          ],
-        }),
-        jsx(Link, { to: "/login?register=1", children: "Already have an account? Sign in" }),
-        jsx(Link, { to: "/register", children: "Choose another sign-in method" }),
-      ];
     } else {
       panel = [
         heading("Register Your Team"),
-        jsx("p", { children: "Create a leader account or sign in to register your team." }),
+        jsx("p", { children: "Sign in with GitHub or Google to register your team." }),
         jsxs("div", {
           className: "hf-registration-auth-options hf-registration-auth-options--light",
           children: [
-            jsx(Link, { to: "/register?method=email", children: "Create Account with Email" }),
-            jsx("button", {
+            jsxs("button", {
               type: "button", disabled: busy,
-              children: pendingAction === "github" ? "Opening GitHub…" : "Continue with GitHub",
               onClick: () => perform(signInWithGitHub, "Could not sign in with GitHub. Please try again.", "github"),
+              children: [
+                jsx("img", { src: "/assets/github-sign-in-mark.png", alt: "", width: 18, height: 18 }),
+                pendingAction === "github" ? "Opening GitHub…" : "Continue with GitHub",
+              ],
             }),
             jsxs("button", {
               type: "button", disabled: busy,
@@ -175,7 +146,6 @@ export function createRegistrationForm(
             }),
           ],
         }),
-        jsx(Link, { to: "/login?register=1", children: "Already have an account? Sign in" }),
       ];
     }
 

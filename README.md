@@ -10,7 +10,7 @@ python3 serve.py
 
 Open http://127.0.0.1:4173/. Use `python3 serve.py --port 4174` if you need another port.
 
-The frontend includes team registration, Leader Login, a team dashboard, and password recovery. Register Now offers Firebase email/password or GitHub sign-in. A signed-in leader can complete team registration, and an existing team opens in the dashboard. Firebase Authentication handles passwords and sessions. Firestore stores team details under the authenticated leader’s UID and the rules restrict each team record to that leader. Payments and project uploads are outside this frontend flow.
+The frontend includes team registration, Leader Login, a team dashboard, and password recovery. Register Now offers Google and GitHub sign-in through Firebase. Existing email/password users can use Leader Login. A signed-in leader can complete team registration, and an existing team opens in the dashboard. Firebase Authentication handles passwords and sessions. Firestore stores team details under the authenticated leader’s UID and the rules restrict each team record to that leader. Payments and project uploads are outside this frontend flow.
 
 ## Connect a Firebase project
 
